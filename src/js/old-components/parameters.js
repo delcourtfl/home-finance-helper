@@ -3,8 +3,8 @@ import { BaseComponent } from './base-component.js';
 class BenchParameters extends BaseComponent {
 	TEMPLATE_PATH = './src/templates/parameters.html';
 
-	async connectedCallback() {
-		await super.connectedCallback();
+	async onConnect() {
+		await super.onConnect();
 
 		this.initializeInputs();
 

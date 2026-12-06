@@ -9,7 +9,7 @@ header {
 .param-table th {
     text-align: center;
 }
-.param-table div {
+.param-table .input-group {
     margin: 0;
     display: grid;
     grid-template-columns: 4fr 3fr;

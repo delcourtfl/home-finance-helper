@@ -39,7 +39,6 @@ function createScenario({
 
 // Annual computation for now
 export function calculateComparison(params, extra) {
-    console.log(params);
     const {
         // Property
         housePrice,

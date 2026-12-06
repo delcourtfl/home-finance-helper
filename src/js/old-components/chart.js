@@ -3,8 +3,8 @@ import { BaseComponent } from './base-component.js';
 class BenchChart extends BaseComponent {
     TEMPLATE_PATH = './src/templates/chart.html';
 
-    async connectedCallback() {
-        await super.connectedCallback();
+    async onConnect() {
+        await super.onConnect();
 
         this.initializeChart();
     }

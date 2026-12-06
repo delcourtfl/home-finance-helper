@@ -1,9 +1,11 @@
-import './components/chart.js';
-import './components/parameters.js';
+// import './components/chart.js';
+// import './components/parameters.js';
+import './buy-vs-rent/components/chart.js';
+import './buy-vs-rent/components/config-panel.js';
 
-import { calculateComparison } from './calculations/comparison.js';
+import { calculateComparison } from './buy-vs-rent/calculations/comparison.js';
 
-const panel = document.querySelector('bench-parameters');
+const panel = document.querySelector('config-panel');
 const chart = document.querySelector('bench-chart');
 const sections = document.querySelectorAll('section[id]');
 const selector = document.getElementById('selector');
@@ -32,6 +34,7 @@ panel.addEventListener('parameters-change', event => {
     const params = event.detail;
     try {
         const comparison = calculateComparison(params);
+
         const data = comparison.chartData;
         chart.update(
             data.map(item => item.year),
