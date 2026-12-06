@@ -229,7 +229,10 @@ export const parameterConfig = {
             min: 1,
             max: 50,
             step: 1
-        }
+        },
+        {
+            // Pad the last row to 4 TDs.
+        },
     ],
 
     ranges: {

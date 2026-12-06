@@ -16,12 +16,12 @@ class ConfigPanel extends BaseComponent {
 		} = parameterConfig;
 		this.paramTemplate = this.buildParameterTemplate(groups, extra);
 		this.groups = groups;
-		this.extra = extra;
+		this.extra = extra.filter(param => param.id);
 		this.ranges = ranges;
 		this.parameterIds = parameterConfig.groups.flatMap(
 			group => group.parameters.map(param => param.id)
 		);
-		this.extraIds = extra.map(param => param.id);
+		this.extraIds = this.extra.map(param => param.id);
 
 		// Need to wait for the param loading
 		const params = [...this.querySelectorAll('bench-parameter')];
@@ -142,15 +142,11 @@ class ConfigPanel extends BaseComponent {
         const extraRow = document.createElement('tr');
         extra.forEach(parameter => {
 			const cell = document.createElement('td');
-			cell.append(this.createParam(parameter));
+			if (parameter.id) {
+				cell.append(this.createParam(parameter));
+			}
 			extraRow.append(cell);
         });
-		// Pad the last row to 4 TDs.
-		if (extraRow) {
-			while (extraRow.children.length < 4) {
-				extraRow.append(document.createElement('td'));
-			}
-		}
 
         extraBody.replaceChildren(extraRow);
     }

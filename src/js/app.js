@@ -1,14 +1,32 @@
-import './buy-vs-rent/components/chart.js';
-import './buy-vs-rent/components/config-panel.js';
+const modules = {
+    'buy-vs-rent': () => import('./buy-vs-rent/index.js'),
+    'todo': () => {},
+};
+const moduleImports = new Map();
+let activeModule = null;
 
-import { calculateComparison } from './buy-vs-rent/calculations/comparison.js';
-
-const panel = document.querySelector('config-panel');
-const chart = document.querySelector('bench-chart');
 const sections = document.querySelectorAll('section[id]');
 const selector = document.getElementById('selector');
 
 let errorTimeout;
+
+async function loadModule(name) {
+    if (!moduleImports.has(name)) {
+        moduleImports.set(name, modules[name]());
+    }
+    return moduleImports.get(name);
+}
+
+async function activateModule(name) {
+    try {
+        activeModule?.destroy();
+        const module = await loadModule(name);
+        activeModule = await module?.init();
+    } catch (error) {
+        console.error(error);
+        showError(error.message);
+    }
+}
 
 function showError(message) {
     const banner = document.getElementById("errorBanner");
@@ -28,26 +46,20 @@ function hideError() {
     document.getElementById("errorBanner").classList.remove("show");
 }
 
-panel.addEventListener('parameters-change', event => {
-    const params = event.detail;
-    try {
-        const comparison = calculateComparison(params);
-
-        const data = comparison.chartData;
-        chart.update(
-            data.map(item => item.year),
-            data.map(item => item.scenarios),
-        );
-        hideError();
-    } catch (error) {
-        showError(error.message);
-    }
+selector.addEventListener('change', event => {
+    const name = selector.value;
+    activateModule(selector.value);
+    sections.forEach(section => {
+        section.hidden = section.id !== name;
+    });
 });
 
-selector.addEventListener('change', event => {
-    sections.forEach(section => {
-        section.hidden = true;
-    });
-    const activated = event.target.value;
-    document.getElementById(activated).hidden = false;
+document.addEventListener('module-error', event => {
+    showError(event.detail);
+});
+
+document.addEventListener('module-success', hideError);
+
+document.addEventListener('DOMContentLoaded', () => {
+    selector.dispatchEvent(new CustomEvent('change'));
 });
