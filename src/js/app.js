@@ -1,5 +1,3 @@
-// import './components/chart.js';
-// import './components/parameters.js';
 import './buy-vs-rent/components/chart.js';
 import './buy-vs-rent/components/config-panel.js';
 
