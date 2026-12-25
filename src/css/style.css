@@ -1,3 +1,7 @@
+[hidden] {
+    display: none !important;
+}
+
 header {
     display: flex;
 }
@@ -97,4 +101,38 @@ header {
     left: 10px;
     z-index: 100;
     text-align: center;
+}
+
+.chart-container {
+    position: relative;
+    height: 420px;
+}
+
+.chart-note {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.param-table .input-group.toggle {
+    display: flex;
+    justify-content: center;
+}
+
+.param label[title] {
+    text-decoration: underline dotted;
+    cursor: help;
+}
+
+.summary-table td:first-child {
+    font-weight: bold;
+}
+
+base-chart {
+    display: block;
+    margin-bottom: 2rem;
+}
+
+/* Small screens: let wide tables scroll instead of the page. */
+main {
+    overflow-x: auto;
 }

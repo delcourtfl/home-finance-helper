@@ -1,38 +1,5 @@
-export const graphConfig = {
-    details: {
-        groups: [
-            { label: '', columns: 1 },
-            { label: 'Assets', columns: 3 },
-            { label: 'Expenses', columns: 1 },
-            { label: 'Loan', columns: 3 }
-        ],
-
-        columns: [
-            'Year',
-            'Net Worth',
-            'Portfolio',
-            'House',
-            'Rent',
-            'Remaining',
-            'Interest',
-            'Principal'
-        ]
-    },
-
-    summary: {
-        columns: [
-            '',
-            'Net Worth',
-            'Portfolio',
-            'House',
-            'Rent',
-            'Loan',
-            'Interest',
-            'Principal'
-        ]
-    },
-
-    chart: {
+export const charts = {
+    netWorth: {
         type: 'line',
         data: {
             labels: [],
@@ -90,13 +57,12 @@ export const graphConfig = {
                 }
             },
         },
-    }
+    },
 };
 
 export const parameterConfig = {
     groups: [
         {
-            id: 'property',
             label: '🏠 Property',
             parameters: [
                 {
@@ -120,7 +86,6 @@ export const parameterConfig = {
             ]
         },
         {
-            id: 'bank',
             label: '🏦 Mortgage',
             parameters: [
                 {
@@ -153,7 +118,6 @@ export const parameterConfig = {
             ]
         },
         {
-            id: 'rent',
             label: '🔑 Rental',
             parameters: [
                 {
@@ -177,7 +141,6 @@ export const parameterConfig = {
             ]
         },
         {
-            id: 'invest',
             label: '📈 Investment & market',
             parameters: [
                 {
@@ -230,36 +193,5 @@ export const parameterConfig = {
             max: 50,
             step: 1
         },
-        {
-            // Pad the last row to 4 TDs.
-        },
     ],
-
-    ranges: {
-        euro: {
-            min: 0,
-            step: 10_000,
-            max: 1_500_000
-        },
-        low_euro: {
-            min: 0,
-            step: 100,
-            max: 10_000
-        },
-        percentage: {
-            min: 0,
-            max: 100,
-            step: 1
-        },
-        low_percentage: {
-            min: 0,
-            max: 30,
-            step: 0.1
-        },
-        year: {
-            min: 1,
-            max: 100,
-            step: 1
-        },
-    },
 };

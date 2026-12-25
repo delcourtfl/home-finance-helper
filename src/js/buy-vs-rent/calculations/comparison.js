@@ -1,4 +1,4 @@
-import * as utils from './utils.js';
+import * as utils from '../../core/finance-math.js';
 
 function createScenario({
     cash = 0,
@@ -38,7 +38,7 @@ function createScenario({
 }
 
 // Annual computation for now
-export function calculateComparison(params, extra) {
+export function calculateComparison(params) {
     const {
         // Property
         housePrice,

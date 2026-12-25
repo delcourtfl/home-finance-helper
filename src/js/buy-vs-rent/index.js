@@ -1,34 +1,38 @@
-// js/buy-vs-rent/index.js
-import './components/chart.js';
-import './components/config-panel.js';
+import { dashboardModule } from '../core/dashboard.js';
 import { calculateComparison } from './calculations/comparison.js';
+import { charts, parameterConfig } from './config.js';
 
-export async function init() {
-    const panel = document.querySelector('config-panel');
-    const chart = document.querySelector('bench-chart');
+const SCENARIOS = charts.netWorth.data.datasets.map(dataset => dataset.label);
 
-    function handleParametersChange(event) {
-        const params = event.detail;
-        try {
-            const comparison = calculateComparison(params);
+function compute(params) {
+    const { chartData } = calculateComparison(params);
+    const years = chartData.map(item => item.year);
+    const cells = d => [d.net, d.portfolio, d.house, d.rent, d.loan, d.interest, d.principal];
+    const last = chartData.at(-1).scenarios;
 
-            const data = comparison.chartData;
-            chart.update(
-                data.map(item => item.year),
-                data.map(item => item.scenarios),
-            );
-            panel.dispatchEvent(new CustomEvent('module-success'));
-        } catch (error) {
-            panel.dispatchEvent(new CustomEvent('module-error', {
-                detail: error.message
-            }));
-        }
-    }
-
-    panel.addEventListener('parameters-change', handleParametersChange);
     return {
-        destroy() {
-            panel.removeEventListener('parameters-change', handleParametersChange);
-        }
+        netWorth: {
+            labels: years,
+            datasets: SCENARIOS.map((_, i) => chartData.map(item => item.scenarios[i].net)),
+            summary: {
+                columns: ['', 'Net Worth', 'Portfolio', 'House', 'Rent', 'Loan', 'Interest', 'Principal'],
+                rows: SCENARIOS.map((name, i) => [name, ...cells(last[i])]),
+            },
+            details: {
+                groups: [
+                    { label: '', columns: 1 },
+                    { label: 'Assets', columns: 3 },
+                    { label: 'Expenses', columns: 1 },
+                    { label: 'Loan', columns: 3 },
+                ],
+                columns: ['Year', 'Net Worth', 'Portfolio', 'House', 'Rent', 'Remaining', 'Interest', 'Principal'],
+                sections: SCENARIOS.map((title, i) => ({
+                    title,
+                    rows: chartData.map(item => [String(item.year), ...cells(item.scenarios[i])]),
+                })),
+            },
+        },
     };
-};
+}
+
+export const { init } = dashboardModule({ id: 'buy-vs-rent', parameterConfig, charts, compute });

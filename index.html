@@ -3,13 +3,13 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Buy or Rent Explorer</title>
+	<title>Home Finance Helper</title>
 
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2.1.1/out/water.min.css">
 	<link rel="stylesheet" href="./src/css/style.css">
 	<link rel="icon" href="./favicon.svg">
 
-	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 	<script type="module" src="./src/js/app.js"></script>
 </head>
 <body>
@@ -17,27 +17,52 @@
 		<label>Switch dashboard</label>
 		<select id="selector">
 			<option value="buy-vs-rent">Buy or Rent</option>
-			<option value="todo">TODO</option>
+			<option value="salary">Salary &amp; mobility</option>
+			<option value="savings">Savings &amp; investments</option>
+			<option value="household-tax">Household tax</option>
 		</select>
+		<button type="button" class="param-reset">↺ Reset params</button>
 	</div>
 	<div id="errorBanner"></div>
-	<section id="buy-vs-rent">
+	<section id="buy-vs-rent" hidden>
 		<header>
 			<h1>Buy or Rent</h1>
 			<h5>Compare the financial impact of buying versus renting.</h5>
 		</header>
-        <main>
-            <config-panel></config-panel>
-            <bench-chart></bench-chart>
-        </main>
+		<main>
+			<base-config-panel></base-config-panel>
+			<base-chart name="netWorth"></base-chart>
+		</main>
 	</section>
-	<section id="todo" hidden>
+	<section id="salary" hidden>
 		<header>
-			WIP
+			<h1>Salary &amp; mobility</h1>
+			<h5>Public transport, company car, mobility budget or cash: what is left in your pocket?</h5>
 		</header>
-        <main>
-			TODO
-        </main>
+		<main>
+			<base-config-panel></base-config-panel>
+			<base-chart name="breakdown"></base-chart>
+		</main>
+	</section>
+	<section id="savings" hidden>
+		<header>
+			<h1>Savings &amp; investments</h1>
+			<h5>How account type and taxation change what you end up with.</h5>
+		</header>
+		<main>
+			<base-config-panel></base-config-panel>
+			<base-chart name="growth"></base-chart>
+		</main>
+	</section>
+	<section id="household-tax" hidden>
+		<header>
+			<h1>Household tax</h1>
+			<h5>Belgian income tax of your household, from gross to net.</h5>
+		</header>
+		<main>
+			<base-config-panel></base-config-panel>
+			<base-chart name="taxes"></base-chart>
+		</main>
 	</section>
 </body>
 </html>
